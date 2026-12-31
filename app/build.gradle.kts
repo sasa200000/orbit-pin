@@ -13,7 +13,7 @@ android {
   compileSdk = 36
 
   defaultConfig {
-    applicationId = "com.aistudio.orbitpin.vkwqzr"
+    applicationId = "com.sasa200000.orbitpin"
     minSdk = 24
     targetSdk = 36
     versionCode = 1
