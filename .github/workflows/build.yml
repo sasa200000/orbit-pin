@@ -51,6 +51,12 @@ jobs:
             echo "KEY_PASSWORD=$KP" >> "$GITHUB_ENV"
           fi
 
+      - name: Generate standard debug keystore
+        run: |
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug, O=Android, C=US" -storepass android -keypass android
+          fi
+
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
