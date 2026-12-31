@@ -41,7 +41,14 @@ jobs:
             echo "keystore present: $(ls -lh my-upload-key.jks | awk '{print $5}')"
           else
             echo "::warning::No KEYSTORE_B64 secret — generating a throwaway CI keystore"
-            keytool -genkeypair -v -keystore my-upload-key.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Orbit Pin, OU=CI, O=OrbitPin" -storepass "$STORE_PASSWORD" -keypass "$KEY_PASSWORD"
+            # keytool requires >= 6 chars; fall back to a throwaway password when the
+            # STORE_PASSWORD / KEY_PASSWORD secrets are unset or too short.
+            SP="${STORE_PASSWORD:-orbitpin}"; KP="${KEY_PASSWORD:-orbitpin}"
+            [ ${#SP} -lt 6 ] && SP="orbitpin"
+            [ ${#KP} -lt 6 ] && KP="orbitpin"
+            keytool -genkeypair -v -keystore my-upload-key.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Orbit Pin, OU=CI, O=OrbitPin" -storepass "$SP" -keypass "$KP"
+            echo "STORE_PASSWORD=$SP" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$KP" >> "$GITHUB_ENV"
           fi
 
       - name: Grant execute permission for gradlew
