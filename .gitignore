@@ -1,0 +1,13 @@
+*.iml
+.gradle/
+local.properties
+/.idea/
+build/
+app/build/
+*.jks
+*.keystore
+debug.keystore
+.env
+.env.*
+!.env.example
+google-services.json
