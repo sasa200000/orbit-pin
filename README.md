@@ -38,3 +38,17 @@ throwaway key.
 - Phases: HOME → PLAYING → STAGE_CLEAR / GAME_OVER
 - Patterns: STEADY, PULSE, REVERSE, STUTTER
 - Skins: INK (classic), BLAZE (stage 3), PULSE (stage 5)
+
+## Screenshots
+
+| Home (White) | Gameplay |
+|:---:|:---:|
+| <img src="screenshots/01-home-white.png" width="250"> | <img src="screenshots/02-gameplay.png" width="250"> |
+
+| Stage cleared | Game over (Black theme) |
+|:---:|:---:|
+| <img src="screenshots/03-stage-clear.png" width="250"> | <img src="screenshots/04-game-over.png" width="250"> |
+
+### Six themes
+
+<img src="screenshots/05-six-themes.png" width="720">
